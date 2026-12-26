@@ -262,7 +262,7 @@
 				<key>runningsubtext</key>
 				<string>Asking Bloom…</string>
 				<key>script</key>
-				<string>/usr/bin/osascript -l JavaScript ./list.js layouts</string>
+				<string>/usr/bin/osascript -l JavaScript ./list.js layouts "$1"</string>
 				<key>scriptargtype</key>
 				<integer>1</integer>
 				<key>scriptfile</key>
