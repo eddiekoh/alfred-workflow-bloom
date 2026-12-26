@@ -86,6 +86,10 @@
 				<false/>
 			</dict>
 		</array>
+		<key>A1000000-0000-4000-8000-000000000001</key>
+		<array><dict><key>destinationuid</key><string>21CB19D7-253E-41FB-B082-87CCA9093AB4</string><key>modifiers</key><integer>0</integer><key>modifiersubtext</key><string></string><key>vitoclose</key><false/></dict></array>
+		<key>A1000000-0000-4000-8000-000000000002</key>
+		<array><dict><key>destinationuid</key><string>21CB19D7-253E-41FB-B082-87CCA9093AB4</string><key>modifiers</key><integer>0</integer><key>modifiersubtext</key><string></string><key>vitoclose</key><false/></dict></array>
 	</dict>
 	<key>createdby</key>
 	<string>Eddie</string>
@@ -141,12 +145,6 @@
 			<string>E224DFEA-0F55-464D-A1AA-CBD17F8F72E7</string>
 			<key>version</key>
 			<integer>3</integer>
-		<key>A1000000-0000-4000-8000-000000000001</key>
-		<array><dict><key>destinationuid</key><string>21CB19D7-253E-41FB-B082-87CCA9093AB4</string><key>modifiers</key><integer>0</integer><key>modifiersubtext</key><string></string><key>vitoclose</key><false/></dict></array>
-		<key>A1000000-0000-4000-8000-000000000002</key>
-		<array><dict><key>destinationuid</key><string>21CB19D7-253E-41FB-B082-87CCA9093AB4</string><key>modifiers</key><integer>0</integer><key>modifiersubtext</key><string></string><key>vitoclose</key><false/></dict></array>
-		<key>A1000000-0000-4000-8000-000000000001</key><dict><key>xpos</key><integer>50</integer><key>ypos</key><integer>800</integer></dict>
-		<key>A1000000-0000-4000-8000-000000000002</key><dict><key>xpos</key><integer>50</integer><key>ypos</key><integer>950</integer></dict>
 		</dict>
 		<dict>
 			<key>config</key>
@@ -525,6 +523,8 @@ bloom: list all commands</string>
 			<key>ypos</key>
 			<integer>650</integer>
 		</dict>
+		<key>A1000000-0000-4000-8000-000000000001</key><dict><key>xpos</key><integer>50</integer><key>ypos</key><integer>800</integer></dict>
+		<key>A1000000-0000-4000-8000-000000000002</key><dict><key>xpos</key><integer>50</integer><key>ypos</key><integer>950</integer></dict>
 	</dict>
 	<key>userconfigurationconfig</key>
 	<array>
