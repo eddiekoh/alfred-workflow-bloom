@@ -675,6 +675,14 @@ bloom: list all commands</string>
 			<key>variable</key>
 			<string>search_depth</string>
 		</dict>
+		<dict>
+			<key>config</key><dict><key>default</key><string>bwin</string><key>placeholder</key><string></string><key>required</key><true/><key>trim</key><true/></dict>
+			<key>description</key><string></string><key>label</key><string>Windows keyword</string><key>type</key><string>textfield</string><key>variable</key><string>kw_windows</string>
+		</dict>
+		<dict>
+			<key>config</key><dict><key>default</key><string>bdir</string><key>placeholder</key><string></string><key>required</key><true/><key>trim</key><true/></dict>
+			<key>description</key><string></string><key>label</key><string>Directories / Panes keyword</string><key>type</key><string>textfield</string><key>variable</key><string>kw_panes</string>
+		</dict>
 	</array>
 	<key>variablesdontexport</key>
 	<array/>
