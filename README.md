@@ -1,10 +1,10 @@
 # Bloom for Alfred
 
-Alfred workflow for the [Bloom](https://bloomapp.club) file manager. Version 0.3.4.
+Alfred workflow for the [Bloom](https://bloomapp.club) file manager. Version 0.3.5.
 
 | Keyword | Name | Keys |
 |---|---|---|
-| `bsel` | Selected Items | ↩ open, ⌘ copy path, ⌥ open in Terminal |
+| `bsel` | Selected Items | ↩ folder in new Bloom window (files open normally), ⌘ copy path, ⌥ open in Terminal |
 | `bws` | Workspaces | ↩ switch, ⌘ new window, ⌥ new tab, ⇧ duplicate, ⌃ remove |
 | `bf` | Search Front Folder | ↩ folder in new Bloom window (files open normally), ⌘ copy path, ⌥ show in Bloom |
 | `bl` | Window Layout | ↩ apply to front window |

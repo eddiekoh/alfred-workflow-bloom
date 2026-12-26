@@ -15,11 +15,9 @@ EOF
 }
 
 case "$action" in
-open)
-	open "$arg" || echo "Could not open item" ;;
 copy)
 	printf '%s' "$arg" | pbcopy && echo "Copied" ;;
-bf-open)
+open)
 	# Folders open in a new Bloom window, files open in their default app
 	if [ -d "$arg" ]; then
 		ws 'activate
