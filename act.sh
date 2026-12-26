@@ -21,7 +21,7 @@ activate-pane)
   IFS='|' read -r wid pidx <<< "$arg"
   /usr/bin/osascript -e "tell application \"Bloom\" to tell pane $pidx of window id $wid to activate" || echo "Could not activate Bloom pane" ;;
 window-layout-menu)
-  /usr/bin/osascript -e "tell application id \"com.runningwithcrayons.Alfred\" to search \"bl $arg\"" ;;
+  /usr/bin/osascript -e "tell application id \"com.runningwithcrayons.Alfred\" to search \"${kw_layout:-bl} $arg\"" ;;
 
 copy)
 	printf '%s' "$arg" | pbcopy && echo "Copied" ;;
@@ -67,7 +67,7 @@ EOF
 layout)
   if [[ "$arg" == *"|"* ]]; then
     IFS='|' read -r wid layout_id <<< "$arg"
-    /usr/bin/osascript -e "tell application \"Bloom\" to tell window id $wid to adjust layout $layout_id" -e "«event miscactv»" || echo "Could not change layout"
+    /usr/bin/osascript -e "tell application \"Bloom\" to tell window id $wid to adjust layout $layout_id" -e "tell application \"Bloom\" to «event miscactv»" || echo "Could not change layout"
   else
     ws 'activate
       adjust front window layout n' >/dev/null || echo "Could not change layout"
