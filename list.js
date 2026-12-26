@@ -10,7 +10,7 @@ function run(argv) {
   var app = Application.currentApplication()
   app.includeStandardAdditions = true
   function osa(script) {
-    return app.doShellScript("/usr/bin/osascript -e '" + script + "'", { alteringLineEndings: false })
+    return app.doShellScript("/usr/bin/osascript -e " + quote(script), { alteringLineEndings: false })
   }
   function invalid(title, sub) {
     return JSON.stringify({ items: [{ title: title, subtitle: sub, valid: false }] })
