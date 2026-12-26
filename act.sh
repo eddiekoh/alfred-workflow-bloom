@@ -19,6 +19,14 @@ open)
 	open "$arg" || echo "Could not open item" ;;
 copy)
 	printf '%s' "$arg" | pbcopy && echo "Copied" ;;
+bf-open)
+	# Folders open in a new Bloom window, files open in their default app
+	if [ -d "$arg" ]; then
+		ws 'activate
+			make new window with url n' >/dev/null || echo "Could not open folder in Bloom"
+	else
+		open "$arg" || echo "Could not open item"
+	fi ;;
 reveal)
 	/usr/bin/osascript - "$(dirname "$arg")" "$arg" >/dev/null <<'EOF' || echo "Could not show item in Bloom"
 on run argv

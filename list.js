@@ -61,7 +61,7 @@ function run(argv) {
       var commands = [
         ["kw_sel", "bsel", "Selected Items", "↩ open · ⌘ copy path · ⌥ Terminal"],
         ["kw_ws", "bws", "Workspaces", "↩ switch · ⌘ window · ⌥ tab · ⇧ duplicate · ⌃ remove"],
-        ["kw_find", "bf", "Search Front Folder", "↩ open · ⌘ copy path · ⌥ show in Bloom"],
+        ["kw_find", "bf", "Search Front Folder", "↩ new window · ⌘ copy path · ⌥ show in Bloom"],
         ["kw_layout", "bl", "Window Layout", "Change the front window layout"]
       ]
       return JSON.stringify({ items: commands.map(function (c) {
@@ -92,7 +92,7 @@ function run(argv) {
       if (!found.length) return invalid("No matches", "Searched in " + root)
       return JSON.stringify({ items: found.map(function (p) {
         p = p.replace(/\/{2,}/g, "/")
-        var it = item(p.split("/").pop(), p.slice(root.length + 1), p, "open", {
+        var it = item(p.split("/").pop(), p.slice(root.length + 1), p, "bf-open", {
           cmd: ["copy", "Copy path"],
           alt: ["reveal", "Show in Bloom"]
         })
