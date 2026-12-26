@@ -141,6 +141,12 @@
 			<string>E224DFEA-0F55-464D-A1AA-CBD17F8F72E7</string>
 			<key>version</key>
 			<integer>3</integer>
+		<key>A1000000-0000-4000-8000-000000000001</key>
+		<array><dict><key>destinationuid</key><string>21CB19D7-253E-41FB-B082-87CCA9093AB4</string><key>modifiers</key><integer>0</integer><key>modifiersubtext</key><string></string><key>vitoclose</key><false/></dict></array>
+		<key>A1000000-0000-4000-8000-000000000002</key>
+		<array><dict><key>destinationuid</key><string>21CB19D7-253E-41FB-B082-87CCA9093AB4</string><key>modifiers</key><integer>0</integer><key>modifiersubtext</key><string></string><key>vitoclose</key><false/></dict></array>
+		<key>A1000000-0000-4000-8000-000000000001</key><dict><key>xpos</key><integer>50</integer><key>ypos</key><integer>800</integer></dict>
+		<key>A1000000-0000-4000-8000-000000000002</key><dict><key>xpos</key><integer>50</integer><key>ypos</key><integer>950</integer></dict>
 		</dict>
 		<dict>
 			<key>config</key>
@@ -322,6 +328,99 @@
 			<key>version</key>
 			<integer>3</integer>
 		</dict>
+
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<true/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string>bwin</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Asking Bloom…</string>
+				<key>script</key>
+				<string>/usr/bin/osascript -l JavaScript ./list.js windows</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string></string>
+				<key>title</key>
+				<string>Bloom Windows</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>A1000000-0000-4000-8000-000000000001</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<true/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string>bdir</string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Asking Bloom…</string>
+				<key>script</key>
+				<string>/usr/bin/osascript -l JavaScript ./list.js panes</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string></string>
+				<key>title</key>
+				<string>Bloom Directories & Panes</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>A1000000-0000-4000-8000-000000000002</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+
 		<dict>
 			<key>config</key>
 			<dict>
