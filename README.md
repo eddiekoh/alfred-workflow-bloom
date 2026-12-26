@@ -12,7 +12,7 @@ Alfred workflow for the [Bloom](https://bloomapp.club) file manager. Version 0.3
 | `bdir` | Directories / Panes | ↩ activate pane |
 | `bloom` | Command list | ↩ start the command |
 
-`bwin` lists open Bloom windows with their root folder and pane count. Press Return to activate a window; hold Alt to open the layout picker for that specific window. `bdir` lists panes grouped by window; press Return to activate the chosen pane.\n\nKeywords, Terminal app and search depth are set in the workflow configuration.
+`bwin` lists open Bloom windows with their root folder, pane count, and detected current layout. Press Return to activate a window; hold Alt to open the layout picker for that specific window. The current layout is marked in the picker. `bdir` lists panes grouped by window; press Return to activate the chosen pane.\n\nKeywords, Terminal app and search depth are set in the workflow configuration.
 
 ## Development
 
