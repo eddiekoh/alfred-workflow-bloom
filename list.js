@@ -6,6 +6,39 @@ function run(argv) {
     "t1b2": "Top 1 · Bottom 2", "t2b1": "Top 2 · Bottom 1", "g2x2": "Grid 2 × 2"
   }
   function icon(layout) { return { path: "icons/" + layout + ".png" } }
+  function layoutFromGeometry(raw) {
+    var panes = (raw || "").split(";").filter(function (x) { return x.length > 0 }).map(function (x) {
+      var p = x.split(",").map(Number)
+      return { x: p[0], y: p[1], width: p[2], height: p[3] }
+    }).filter(function (p) { return isFinite(p.x) && isFinite(p.y) && isFinite(p.width) && isFinite(p.height) })
+    if (!panes.length) return ""
+    if (panes.length === 1) return "single"
+    function distinct(key) {
+      var values = panes.map(function (p) { return p[key] }).sort(function (a, b) { return a - b })
+      return values.filter(function (v, i) { return i === 0 || Math.abs(v - values[i - 1]) > 10 })
+    }
+    var xs = distinct("x"), ys = distinct("y")
+    if (panes.length === 2) {
+      if (ys.length >= 2 && xs.length === 1) return "t1b1"
+      if (xs.length >= 2 && ys.length === 1) return "l1r1"
+      return Math.abs(panes[0].y - panes[1].y) > Math.abs(panes[0].x - panes[1].x) ? "t1b1" : "l1r1"
+    }
+    if (panes.length === 3) {
+      if (xs.length === 3 && ys.length === 1) return "l1m1r1"
+      if (xs.length === 1 && ys.length === 3) return "t1m1b1"
+      var byHeight = panes.slice().sort(function (a, b) { return b.height - a.height })
+      if (byHeight[0].height > byHeight[1].height + 10) return byHeight[0].x <= xs[0] + 10 ? "l1r2" : "l2r1"
+      var byWidth = panes.slice().sort(function (a, b) { return b.width - a.width })
+      if (byWidth[0].width > byWidth[1].width + 10) return byWidth[0].y >= ys[ys.length - 1] - 10 ? "t1b2" : "t2b1"
+      return xs.length >= ys.length ? "l1m1r1" : "t1m1b1"
+    }
+    if (panes.length === 4) {
+      if (xs.length === 4 && ys.length === 1) return "h4x1"
+      if (ys.length === 4 && xs.length === 1) return "v4x1"
+      return "g2x2"
+    }
+    return "g2x2"
+  }
   function quote(s) { return "'" + s.split("'").join("'\\''") + "'" }
   var app = Application.currentApplication()
   app.includeStandardAdditions = true
@@ -81,8 +114,16 @@ function run(argv) {
         'on error',
         'set wpath to ""',
         'end try',
-        'set pcount to count of panes of w',
-        'set end of outList to wid & us & wname & us & wpath & us & (pcount as text)',
+        'set ps to panes of w',
+        'set pcount to count of ps',
+        'set pgeom to ""',
+        'repeat with j from 1 to pcount',
+        'set p to pane j of w',
+        'try',
+        'set pgeom to pgeom & (originX of p as text) & "," & (originY of p as text) & "," & (width of p as text) & "," & (height of p as text) & ";"',
+        'end try',
+        'end repeat',
+        'set end of outList to wid & us & wname & us & wpath & us & (pcount as text) & us & pgeom',
         'end repeat',
         'set AppleScript\'s text item delimiters to rs',
         'return outList as text',
@@ -93,11 +134,14 @@ function run(argv) {
       return JSON.stringify({ items: winRows.map(function (line) {
         var p = line.split(String.fromCharCode(31))
         var wid = p[0], name = p[1] || "(untitled)", path = p[2] || "", count = p[3] || "0"
-        var it = item(name, path + (path ? " · " : "") + count + " panes", wid, "activate-window", {
+        var currentLayout = layoutFromGeometry(p[4] || "")
+        var currentLabel = LAYOUTS[currentLayout] || ""
+        var subtitle = path + (path ? " · " : "") + count + " panes" + (currentLabel ? " · " + currentLabel : "")
+        var it = item(name, subtitle, wid, "activate-window", {
           alt: ["window-layout-menu", "Change this window's layout"]
         })
         it.match = name + " " + path
-        it.icon = { path: "icon.png" }
+        it.icon = currentLayout ? icon(currentLayout) : { path: "icon.png" }
         return it
       }) })
     }
