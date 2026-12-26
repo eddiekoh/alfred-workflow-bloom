@@ -225,9 +225,29 @@ function run(argv) {
     }
     if (argv[0] === "layouts") {
       var targetWindow = argv[1] || ""
+      var currentLayout = ""
+      if (targetWindow) {
+        var geometry = osa([
+          'tell application "Bloom"',
+          'set w to window id ' + targetWindow,
+          'set outText to ""',
+          'repeat with j from 1 to (count of panes of w)',
+          'set p to pane j of w',
+          'try',
+          'set outText to outText & (originX of p as text) & "," & (originY of p as text) & "," & (width of p as text) & "," & (height of p as text) & ";"',
+          'end try',
+          'end repeat',
+          'return outText',
+          'end tell'
+        ].join("\n"))
+        currentLayout = layoutFromGeometry(geometry)
+      }
       return JSON.stringify({ items: Object.keys(LAYOUTS).map(function (k) {
-        var it = item(LAYOUTS[k], k + (targetWindow ? " · Apply to selected window" : " · Apply to front window"), targetWindow ? (targetWindow + "|" + k) : k, "layout", {})
-        it.match = k + " " + LAYOUTS[k]
+        var isCurrent = k === currentLayout
+        var title = LAYOUTS[k] + (isCurrent ? " ✓ Current" : "")
+        var subtitle = isCurrent ? "Already applied to this window" : (targetWindow ? "Apply to selected window" : "Apply to front window")
+        var it = item(title, subtitle, targetWindow ? (targetWindow + "|" + k) : k, "layout", {})
+        it.match = k + " " + LAYOUTS[k] + (isCurrent ? " current" : "")
         it.icon = icon(k)
         return it
       }) })
