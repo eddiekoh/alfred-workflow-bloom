@@ -57,6 +57,127 @@ function run(argv) {
       }
       return JSON.stringify({ items: items })
     }
+    if (argv[0] === "windows") {
+      var rawWindows = osa([
+        'if application "Bloom" is not running then return ""',
+        'set rs to character id 30',
+        'set us to character id 31',
+        'tell application "Bloom"',
+        'set outList to {}',
+        'repeat with i from 1 to (count of windows)',
+        'set w to window i',
+        'try',
+        'set wid to id of w as text',
+        'on error',
+        'set wid to i as text',
+        'end try',
+        'try',
+        'set wname to name of w as text',
+        'on error',
+        'set wname to "(untitled)"',
+        'end try',
+        'try',
+        'set wpath to rootPath of w as text',
+        'on error',
+        'set wpath to ""',
+        'end try',
+        'set pcount to count of panes of w',
+        'set end of outList to wid & us & my escapeField(wname) & us & my escapeField(wpath) & us & (pcount as text)',
+        'end repeat',
+        'set AppleScript\'s text item delimiters to rs',
+        'return outList as text',
+        'end tell',
+        'on escapeField(v)',
+        'set s to v as text',
+        'set AppleScript\'s text item delimiters to character id 31',
+        'set s to text items of s',
+        'set AppleScript\'s text item delimiters to " "',
+        'return s as text',
+        'end escapeField'
+      ].join("\\n"))
+      var winRows = rawWindows.split(String.fromCharCode(30)).filter(function (l) { return l.length > 0 })
+      if (!winRows.length) return invalid("No Bloom windows found", "Open a window in Bloom first")
+      return JSON.stringify({ items: winRows.map(function (line) {
+        var p = line.split(String.fromCharCode(31))
+        var wid = p[0], name = p[1] || "(untitled)", path = p[2] || "", count = p[3] || "0"
+        var it = item(name, path + (path ? " · " : "") + count + " panes", wid, "activate-window", {
+          cmd: ["copy", "Copy directory path"]
+        })
+        it.match = name + " " + path
+        it.icon = { path: "icon.png" }
+        return it
+      }) })
+    }
+    if (argv[0] === "panes") {
+      var rawPanes = osa([
+        'if application "Bloom" is not running then return ""',
+        'set rs to character id 30',
+        'set us to character id 31',
+        'tell application "Bloom"',
+        'set outList to {}',
+        'repeat with i from 1 to (count of windows)',
+        'set w to window i',
+        'try',
+        'set wid to id of w as text',
+        'on error',
+        'set wid to i as text',
+        'end try',
+        'try',
+        'set wname to name of w as text',
+        'on error',
+        'set wname to "(untitled)"',
+        'end try',
+        'repeat with j from 1 to (count of panes of w)',
+        'set p to pane j of w',
+        'try',
+        'set pname to name of p as text',
+        'on error',
+        'set pname to "(untitled)"',
+        'end try',
+        'try',
+        'set ppath to rootPath of p as text',
+        'on error',
+        'set ppath to ""',
+        'end try',
+        'set end of outList to wid & us & (i as text) & us & my escapeField(wname) & us & (j as text) & us & my escapeField(pname) & us & my escapeField(ppath)',
+        'end repeat',
+        'end repeat',
+        'set AppleScript\'s text item delimiters to rs',
+        'return outList as text',
+        'end tell',
+        'on escapeField(v)',
+        'set s to v as text',
+        'set AppleScript\'s text item delimiters to character id 31',
+        'set s to text items of s',
+        'set AppleScript\'s text item delimiters to " "',
+        'return s as text',
+        'end escapeField'
+      ].join("\\n"))
+      var paneRows = rawPanes.split(String.fromCharCode(30)).filter(function (l) { return l.length > 0 })
+      if (!paneRows.length) return invalid("No Bloom panes found", "Open a window in Bloom first")
+      var groups = {}
+      paneRows.forEach(function (line) {
+        var p = line.split(String.fromCharCode(31))
+        var wid = p[0], winIndex = p[1], winName = p[2] || "Window " + winIndex
+        var paneIndex = p[3], paneName = p[4] || "(untitled)", path = p[5] || ""
+        if (!groups[wid]) groups[wid] = { name: winName, rows: [] }
+        groups[wid].rows.push({ paneIndex: paneIndex, paneName: paneName, path: path })
+      })
+      var items = []
+      Object.keys(groups).forEach(function (wid) {
+        var group = groups[wid]
+        group.rows.forEach(function (p) {
+          var arg = wid + "|" + p.paneIndex
+          var it = item(p.paneName, group.name + " · Pane " + p.paneIndex + " · " + p.path, arg, "activate-pane", {
+            cmd: ["copy", "Copy directory path"]
+          })
+          it.match = group.name + " " + p.paneName + " " + p.path
+          it.icon = { path: "icon.png" }
+          items.push(it)
+        })
+      })
+      return JSON.stringify({ items: items })
+    }
     if (argv[0] === "help") {
       var commands = [
         ["kw_sel", "bsel", "Selected Items", "↩ new window · ⌘ copy path · ⌥ Terminal"],
