@@ -82,26 +82,19 @@ function run(argv) {
         'set wpath to ""',
         'end try',
         'set pcount to count of panes of w',
-        'set end of outList to wid & us & my escapeField(wname) & us & my escapeField(wpath) & us & (pcount as text)',
+        'set end of outList to wid & us & wname & us & wpath & us & (pcount as text)',
         'end repeat',
         'set AppleScript\'s text item delimiters to rs',
         'return outList as text',
-        'end tell',
-        'on escapeField(v)',
-        'set s to v as text',
-        'set AppleScript\'s text item delimiters to character id 31',
-        'set s to text items of s',
-        'set AppleScript\'s text item delimiters to " "',
-        'return s as text',
-        'end escapeField'
-      ].join("\\n"))
+        'end tell'
+      ].join("\n"))
       var winRows = rawWindows.split(String.fromCharCode(30)).filter(function (l) { return l.length > 0 })
       if (!winRows.length) return invalid("No Bloom windows found", "Open a window in Bloom first")
       return JSON.stringify({ items: winRows.map(function (line) {
         var p = line.split(String.fromCharCode(31))
         var wid = p[0], name = p[1] || "(untitled)", path = p[2] || "", count = p[3] || "0"
         var it = item(name, path + (path ? " · " : "") + count + " panes", wid, "activate-window", {
-          cmd: ["copy", "Copy directory path"]
+          alt: ["window-layout-menu", "Change this window's layout"]
         })
         it.match = name + " " + path
         it.icon = { path: "icon.png" }
@@ -139,20 +132,13 @@ function run(argv) {
         'on error',
         'set ppath to ""',
         'end try',
-        'set end of outList to wid & us & (i as text) & us & my escapeField(wname) & us & (j as text) & us & my escapeField(pname) & us & my escapeField(ppath)',
+        'set end of outList to wid & us & (i as text) & us & wname & us & (j as text) & us & pname & us & ppath',
         'end repeat',
         'end repeat',
         'set AppleScript\'s text item delimiters to rs',
         'return outList as text',
-        'end tell',
-        'on escapeField(v)',
-        'set s to v as text',
-        'set AppleScript\'s text item delimiters to character id 31',
-        'set s to text items of s',
-        'set AppleScript\'s text item delimiters to " "',
-        'return s as text',
-        'end escapeField'
-      ].join("\\n"))
+        'end tell'
+      ].join("\n"))
       var paneRows = rawPanes.split(String.fromCharCode(30)).filter(function (l) { return l.length > 0 })
       if (!paneRows.length) return invalid("No Bloom panes found", "Open a window in Bloom first")
       var groups = {}
@@ -168,9 +154,7 @@ function run(argv) {
         var group = groups[wid]
         group.rows.forEach(function (p) {
           var arg = wid + "|" + p.paneIndex
-          var it = item(p.paneName, group.name + " · Pane " + p.paneIndex + " · " + p.path, arg, "activate-pane", {
-            cmd: ["copy", "Copy directory path"]
-          })
+          var it = item(p.paneName, group.name + " · Pane " + p.paneIndex + " · " + p.path, arg, "activate-pane", {})
           it.match = group.name + " " + p.paneName + " " + p.path
           it.icon = { path: "icon.png" }
           items.push(it)
@@ -194,8 +178,9 @@ function run(argv) {
       }) })
     }
     if (argv[0] === "layouts") {
+      var targetWindow = argv[1] || ""
       return JSON.stringify({ items: Object.keys(LAYOUTS).map(function (k) {
-        var it = item(LAYOUTS[k], k + " · Apply to front window", k, "layout", {})
+        var it = item(LAYOUTS[k], k + (targetWindow ? " · Apply to selected window" : " · Apply to front window"), targetWindow ? (targetWindow + "|" + k) : k, "layout", {})
         it.match = k + " " + LAYOUTS[k]
         it.icon = icon(k)
         return it
