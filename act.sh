@@ -20,12 +20,18 @@ open)
 copy)
 	printf '%s' "$arg" | pbcopy && echo "Copied" ;;
 reveal)
-	/usr/bin/osascript - "$arg" >/dev/null <<'EOF' || echo "Could not show item in Bloom"
+	/usr/bin/osascript - "$(dirname "$arg")" "$arg" >/dev/null <<'EOF' || echo "Could not show item in Bloom"
 on run argv
-	set f to POSIX file (item 1 of argv)
+	set d to item 1 of argv
+	set f to item 2 of argv
 	tell application "Bloom"
 		activate
-		reveal files {f}
+		set cur to rootPath of front window
+		if cur is not d and cur is not (d & "/") then
+			set rootURL of front window to d
+			delay 0.5
+		end if
+		tell front window to select files {f}
 	end tell
 end run
 EOF

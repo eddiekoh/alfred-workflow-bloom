@@ -121,7 +121,7 @@
 				<key>runningsubtext</key>
 				<string>Asking Bloom…</string>
 				<key>script</key>
-				<string>/bin/bash ./icon.sh; /usr/bin/osascript -l JavaScript ./list.js selection</string>
+				<string>/usr/bin/osascript -l JavaScript ./list.js selection</string>
 				<key>scriptargtype</key>
 				<integer>1</integer>
 				<key>scriptfile</key>
@@ -166,7 +166,7 @@
 				<key>runningsubtext</key>
 				<string>Asking Bloom…</string>
 				<key>script</key>
-				<string>/bin/bash ./icon.sh; /usr/bin/osascript -l JavaScript ./list.js workspaces</string>
+				<string>/usr/bin/osascript -l JavaScript ./list.js workspaces</string>
 				<key>scriptargtype</key>
 				<integer>1</integer>
 				<key>scriptfile</key>
@@ -211,7 +211,7 @@
 				<key>runningsubtext</key>
 				<string>Asking Bloom…</string>
 				<key>script</key>
-				<string>/bin/bash ./icon.sh; /usr/bin/osascript -l JavaScript ./list.js search "$1"</string>
+				<string>/usr/bin/osascript -l JavaScript ./list.js search "$1"</string>
 				<key>scriptargtype</key>
 				<integer>1</integer>
 				<key>scriptfile</key>
@@ -256,7 +256,7 @@
 				<key>runningsubtext</key>
 				<string>Asking Bloom…</string>
 				<key>script</key>
-				<string>/bin/bash ./icon.sh; /usr/bin/osascript -l JavaScript ./list.js layouts</string>
+				<string>/usr/bin/osascript -l JavaScript ./list.js layouts</string>
 				<key>scriptargtype</key>
 				<integer>1</integer>
 				<key>scriptfile</key>
@@ -301,7 +301,7 @@
 				<key>runningsubtext</key>
 				<string>Asking Bloom…</string>
 				<key>script</key>
-				<string>/bin/bash ./icon.sh; /usr/bin/osascript -l JavaScript ./list.js help</string>
+				<string>/usr/bin/osascript -l JavaScript ./list.js help</string>
 				<key>scriptargtype</key>
 				<integer>1</integer>
 				<key>scriptfile</key>
@@ -578,7 +578,7 @@ bloom: list all commands</string>
 	<key>variablesdontexport</key>
 	<array/>
 	<key>version</key>
-	<string>0.3.1</string>
+	<string>0.3.3</string>
 	<key>webaddress</key>
 	<string></string>
 </dict>

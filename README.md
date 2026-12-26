@@ -1,6 +1,6 @@
 # Bloom for Alfred
 
-Alfred workflow for the [Bloom](https://bloomapp.club) file manager. Version 0.3.1.
+Alfred workflow for the [Bloom](https://bloomapp.club) file manager. Version 0.3.3.
 
 | Keyword | Name | Keys |
 |---|---|---|
@@ -15,5 +15,5 @@ Keywords, Terminal app and search depth are set in the workflow configuration.
 ## Package
 
 ```bash
-zip -r Bloom.alfredworkflow info.plist list.js act.sh icon.sh icons
+zip -r Bloom.alfredworkflow info.plist list.js act.sh icon.png icons
 ```

@@ -68,7 +68,7 @@ function run(argv) {
         var key = app.systemAttribute(c[0]) || c[1]
         var it = item(c[2] + " (" + key + ")", c[3], key + " ", "run", {})
         it.match = c[2] + " " + key
-        it.icon = { type: "fileicon", path: "/Applications/Bloom.app" }
+        it.icon = { path: "icon.png" }
         return it
       }) })
     }
