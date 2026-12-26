@@ -1,6 +1,6 @@
 # Bloom for Alfred
 
-Alfred workflow for the [Bloom](https://bloomapp.club) file manager. Version 0.3.5.
+Alfred workflow for the [Bloom](https://bloomapp.club) file manager. Version 0.4.0.
 
 | Keyword | Name | Keys |
 |---|---|---|
