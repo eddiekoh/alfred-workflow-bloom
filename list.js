@@ -167,7 +167,9 @@ function run(argv) {
         ["kw_sel", "bsel", "Selected Items", "↩ new window · ⌘ copy path · ⌥ Terminal"],
         ["kw_ws", "bws", "Workspaces", "↩ switch · ⌘ window · ⌥ tab · ⇧ duplicate · ⌃ remove"],
         ["kw_find", "bf", "Search Front Folder", "↩ new window · ⌘ copy path · ⌥ show in Bloom"],
-        ["kw_layout", "bl", "Window Layout", "Change the front window layout"]
+        ["kw_layout", "bl", "Window Layout", "Change the front window layout"],
+        ["kw_windows", "bwin", "Windows", "List and activate open Bloom windows"],
+        ["kw_panes", "bdir", "Directories / Panes", "List panes and activate a pane"]
       ]
       return JSON.stringify({ items: commands.map(function (c) {
         var key = app.systemAttribute(c[0]) || c[1]
