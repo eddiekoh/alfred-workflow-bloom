@@ -15,6 +15,14 @@ EOF
 }
 
 case "$action" in
+activate-window)
+  /usr/bin/osascript -e "tell application \"Bloom\" to tell window id $arg to activate" || echo "Could not activate Bloom window" ;;
+activate-pane)
+  IFS='|' read -r wid pidx <<< "$arg"
+  /usr/bin/osascript -e "tell application \"Bloom\" to tell pane $pidx of window id $wid to activate" || echo "Could not activate Bloom pane" ;;
+window-layout-menu)
+  /usr/bin/osascript -e "tell application id \"com.runningwithcrayons.Alfred\" to search \"bl $arg\"" ;;
+
 copy)
 	printf '%s' "$arg" | pbcopy && echo "Copied" ;;
 open)
@@ -57,8 +65,13 @@ end run
 EOF
 	;;
 layout)
-	ws 'activate
-		adjust front window layout n' >/dev/null || echo "Could not change layout" ;;
+  if [[ "$arg" == *"|"* ]]; then
+    IFS='|' read -r wid layout_id <<< "$arg"
+    /usr/bin/osascript -e "tell application \"Bloom\" to tell window id $wid to adjust layout $layout_id" || echo "Could not change layout"
+  else
+    ws 'activate
+      adjust front window layout n' >/dev/null || echo "Could not change layout"
+  fi ;;
 ws-window)
 	ws 'activate
 		make new window with workspace n' >/dev/null || echo "Could not open workspace" ;;
