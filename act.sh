@@ -67,7 +67,7 @@ EOF
 layout)
   if [[ "$arg" == *"|"* ]]; then
     IFS='|' read -r wid layout_id <<< "$arg"
-    /usr/bin/osascript -e "tell application \"Bloom\" to tell window id $wid to adjust layout $layout_id" || echo "Could not change layout"
+    /usr/bin/osascript -e "tell application \"Bloom\" to tell window id $wid to adjust layout $layout_id" -e "«event miscactv»" || echo "Could not change layout"
   else
     ws 'activate
       adjust front window layout n' >/dev/null || echo "Could not change layout"
