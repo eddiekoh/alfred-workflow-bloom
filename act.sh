@@ -15,11 +15,33 @@ EOF
 }
 
 case "$action" in
-activate-window)
-  /usr/bin/osascript -e "tell application \"Bloom\" to tell window id $arg to activate" || echo "Could not activate Bloom window" ;;
-activate-pane)
-  IFS='|' read -r wid pidx <<< "$arg"
-  /usr/bin/osascript -e "tell application \"Bloom\" to tell pane $pidx of window id $wid to activate" || echo "Could not activate Bloom pane" ;;
+activate-window|activate-pane)
+	# arg is "<window id>" or "<window id>|<pane number>"
+	wid="${arg%%|*}"
+	pidx=0
+	[[ "$arg" == *"|"* ]] && pidx="${arg#*|}"
+	/usr/bin/osascript - "$wid" "$pidx" >/dev/null <<'EOF' || echo "Could not activate in Bloom"
+on run argv
+	set wid to (item 1 of argv) as integer
+	set pidx to (item 2 of argv) as integer
+	tell application "Bloom"
+		repeat with w in (get every window)
+			if (id of w) is wid then
+				set target to contents of w
+				activate target
+				if pidx > 0 then
+					set paneList to (get every pane of target)
+					activate (item pidx of paneList)
+				end if
+				activate
+				return
+			end if
+		end repeat
+	end tell
+	error "Window not found"
+end run
+EOF
+	;;
 copy)
 	printf '%s' "$arg" | pbcopy && echo "Copied" ;;
 open)
