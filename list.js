@@ -144,6 +144,7 @@ function run(argv) {
         })
         // Alt goes straight to the keyword-less layout picker, with an empty query
         it.mods.alt = { subtitle: "Change this window's layout", arg: "", variables: { target_window: wid } }
+        if (path) it.mods.cmd = { subtitle: "Copy folder path", arg: path, variables: { action: "copy" } }
         it.match = name + " " + path
         it.icon = currentLayout ? icon(currentLayout) : { path: "icon.png" }
         return it
@@ -207,6 +208,11 @@ function run(argv) {
         group.rows.forEach(function (p) {
           var arg = wid + "|" + p.paneIndex
           var it = item(p.paneName, group.name + " · Pane " + p.paneIndex + " · " + p.path, arg, "activate-pane", {})
+          if (p.path) {
+            it.mods.cmd = { subtitle: "Copy folder path", arg: p.path, variables: { action: "copy" } }
+            it.mods.alt = { subtitle: "Open folder in a new window", arg: p.path, variables: { action: "open" } }
+          }
+          it.mods.ctrl = { subtitle: "Go to another folder in this pane", arg: arg, variables: { action: "pane-goto" } }
           it.match = group.name + " " + p.paneName + " " + p.path
           it.icon = { path: "icon.png" }
           items.push(it)
@@ -220,8 +226,8 @@ function run(argv) {
         ["kw_ws", "bws", "Workspaces", "↩ switch · ⌘ window · ⌥ tab · ⇧ duplicate · ⌃ remove"],
         ["kw_find", "bf", "Search Front Folder", "↩ new window · ⌘ copy path · ⌥ show in Bloom"],
         ["kw_layout", "bl", "Window Layout", "Change the front window layout"],
-        ["kw_windows", "bwin", "Windows", "List and activate open Bloom windows"],
-        ["kw_panes", "bdir", "Directories / Panes", "List panes and activate a pane"]
+        ["kw_windows", "bwin", "Windows", "↩ activate · ⌘ copy path · ⌥ layout"],
+        ["kw_panes", "bdir", "Directories / Panes", "↩ activate · ⌘ copy path · ⌥ new window · ⌃ go to folder"]
       ]
       return JSON.stringify({ items: commands.map(function (c) {
         var key = app.systemAttribute(c[0]) || c[1]

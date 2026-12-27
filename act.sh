@@ -42,6 +42,36 @@ on run argv
 end run
 EOF
 	;;
+pane-goto)
+	# arg is "<window id>|<pane number>". Cancelling the folder chooser does nothing
+	/usr/bin/osascript - "${arg%%|*}" "${arg#*|}" >/dev/null <<'EOF' || echo "Could not change the pane's folder"
+on run argv
+	set wid to (item 1 of argv) as integer
+	set pidx to (item 2 of argv) as integer
+	try
+		activate
+		set chosen to POSIX path of (choose folder with prompt "Go to folder in this pane")
+	on error number -128
+		return
+	end try
+	tell application "Bloom"
+		repeat with w in (get every window)
+			if (id of w) is wid then
+				set target to contents of w
+				set paneList to (get every pane of target)
+				set targetPane to item pidx of paneList
+				set rootURL of targetPane to chosen
+				activate target
+				activate targetPane
+				activate
+				return
+			end if
+		end repeat
+	end tell
+	error "Window not found"
+end run
+EOF
+	;;
 copy)
 	printf '%s' "$arg" | pbcopy && echo "Copied" ;;
 open)
