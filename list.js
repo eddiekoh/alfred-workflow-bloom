@@ -138,8 +138,10 @@ function run(argv) {
         var currentLabel = LAYOUTS[currentLayout] || ""
         var subtitle = path + (path ? " · " : "") + count + " panes" + (currentLabel ? " · " + currentLabel : "")
         var it = item(name, subtitle, wid, "activate-window", {
-          alt: ["window-layout-menu", "Change this window's layout"]
+          alt: ["", "Change this window's layout"]
         })
+        // Alt goes straight to the keyword-less layout picker, with an empty query
+        it.mods.alt = { subtitle: "Change this window's layout", arg: "", variables: { target_window: wid } }
         it.match = name + " " + path
         it.icon = currentLayout ? icon(currentLayout) : { path: "icon.png" }
         return it
@@ -223,24 +225,27 @@ function run(argv) {
         return it
       }) })
     }
-    if (argv[0] === "layouts") {
-      var targetWindow = argv[1] || ""
+    if (argv[0] === "layouts" || argv[0] === "window-layouts") {
+      var targetWindow = argv[0] === "window-layouts" ? app.systemAttribute("target_window") : ""
       var currentLayout = ""
       if (targetWindow) {
-        var geometry = osa([
-          'tell application "Bloom"',
-          'set w to window id ' + targetWindow,
-          'set outText to ""',
-          'repeat with j from 1 to (count of panes of w)',
-          'set p to pane j of w',
-          'try',
-          'set outText to outText & (originX of p as text) & "," & (originY of p as text) & "," & (width of p as text) & "," & (height of p as text) & ";"',
-          'end try',
-          'end repeat',
-          'return outText',
-          'end tell'
-        ].join("\n"))
-        currentLayout = layoutFromGeometry(geometry)
+        try {
+          currentLayout = layoutFromGeometry(osa([
+            'set outText to ""',
+            'tell application "Bloom"',
+            'repeat with w in (get every window)',
+            'if (id of w) is ' + parseInt(targetWindow, 10) + ' then',
+            'repeat with p in (get every pane of w)',
+            'set outText to outText & (originX of p as text) & "," & (originY of p as text) & "," & (width of p as text) & "," & (height of p as text) & ";"',
+            'end repeat',
+            'end if',
+            'end repeat',
+            'end tell',
+            'return outText'
+          ].join("\n")))
+        } catch (e) {
+          // The current-layout tick is optional, so still show the picker
+        }
       }
       return JSON.stringify({ items: Object.keys(LAYOUTS).map(function (k) {
         var isCurrent = k === currentLayout

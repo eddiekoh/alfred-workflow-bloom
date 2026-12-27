@@ -47,6 +47,55 @@
 				<false/>
 			</dict>
 		</array>
+		<key>A1000000-0000-4000-8000-000000000001</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>21CB19D7-253E-41FB-B082-87CCA9093AB4</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>A1000000-0000-4000-8000-000000000003</string>
+				<key>modifiers</key>
+				<integer>524288</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>A1000000-0000-4000-8000-000000000002</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>21CB19D7-253E-41FB-B082-87CCA9093AB4</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>A1000000-0000-4000-8000-000000000003</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>21CB19D7-253E-41FB-B082-87CCA9093AB4</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
 		<key>CA4E8DAC-25C3-437F-B9E5-CA460A8F69D9</key>
 		<array>
 			<dict>
@@ -86,10 +135,6 @@
 				<false/>
 			</dict>
 		</array>
-		<key>A1000000-0000-4000-8000-000000000001</key>
-		<array><dict><key>destinationuid</key><string>21CB19D7-253E-41FB-B082-87CCA9093AB4</string><key>modifiers</key><integer>0</integer><key>modifiersubtext</key><string></string><key>vitoclose</key><false/></dict></array>
-		<key>A1000000-0000-4000-8000-000000000002</key>
-		<array><dict><key>destinationuid</key><string>21CB19D7-253E-41FB-B082-87CCA9093AB4</string><key>modifiers</key><integer>0</integer><key>modifiersubtext</key><string></string><key>vitoclose</key><false/></dict></array>
 	</dict>
 	<key>createdby</key>
 	<string>Eddie</string>
@@ -260,7 +305,7 @@
 				<key>runningsubtext</key>
 				<string>Asking Bloom…</string>
 				<key>script</key>
-				<string>/usr/bin/osascript -l JavaScript ./list.js layouts "$1"</string>
+				<string>/usr/bin/osascript -l JavaScript ./list.js layouts</string>
 				<key>scriptargtype</key>
 				<integer>1</integer>
 				<key>scriptfile</key>
@@ -326,7 +371,6 @@
 			<key>version</key>
 			<integer>3</integer>
 		</dict>
-
 		<dict>
 			<key>config</key>
 			<dict>
@@ -372,7 +416,6 @@
 			<key>version</key>
 			<integer>3</integer>
 		</dict>
-
 		<dict>
 			<key>config</key>
 			<dict>
@@ -418,7 +461,6 @@
 			<key>version</key>
 			<integer>3</integer>
 		</dict>
-
 		<dict>
 			<key>config</key>
 			<dict>
@@ -463,6 +505,51 @@
 			<key>version</key>
 			<integer>1</integer>
 		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<true/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string></string>
+				<key>queuedelaycustom</key>
+				<integer>3</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>1</integer>
+				<key>runningsubtext</key>
+				<string>Asking Bloom…</string>
+				<key>script</key>
+				<string>/usr/bin/osascript -l JavaScript ./list.js window-layouts</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string></string>
+				<key>title</key>
+				<string>Window Layout</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>A1000000-0000-4000-8000-000000000003</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
 	</array>
 	<key>readme</key>
 	<string>bsel: act on the Bloom selection
@@ -495,6 +582,27 @@ bloom: list all commands</string>
 			<key>ypos</key>
 			<integer>500</integer>
 		</dict>
+		<key>A1000000-0000-4000-8000-000000000001</key>
+		<dict>
+			<key>xpos</key>
+			<integer>50</integer>
+			<key>ypos</key>
+			<integer>800</integer>
+		</dict>
+		<key>A1000000-0000-4000-8000-000000000002</key>
+		<dict>
+			<key>xpos</key>
+			<integer>50</integer>
+			<key>ypos</key>
+			<integer>950</integer>
+		</dict>
+		<key>A1000000-0000-4000-8000-000000000003</key>
+		<dict>
+			<key>xpos</key>
+			<integer>300</integer>
+			<key>ypos</key>
+			<integer>800</integer>
+		</dict>
 		<key>CA4E8DAC-25C3-437F-B9E5-CA460A8F69D9</key>
 		<dict>
 			<key>xpos</key>
@@ -523,8 +631,6 @@ bloom: list all commands</string>
 			<key>ypos</key>
 			<integer>650</integer>
 		</dict>
-		<key>A1000000-0000-4000-8000-000000000001</key><dict><key>xpos</key><integer>50</integer><key>ypos</key><integer>800</integer></dict>
-		<key>A1000000-0000-4000-8000-000000000002</key><dict><key>xpos</key><integer>50</integer><key>ypos</key><integer>950</integer></dict>
 	</dict>
 	<key>userconfigurationconfig</key>
 	<array>
@@ -676,18 +782,52 @@ bloom: list all commands</string>
 			<string>search_depth</string>
 		</dict>
 		<dict>
-			<key>config</key><dict><key>default</key><string>bwin</string><key>placeholder</key><string></string><key>required</key><true/><key>trim</key><true/></dict>
-			<key>description</key><string></string><key>label</key><string>Windows keyword</string><key>type</key><string>textfield</string><key>variable</key><string>kw_windows</string>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>bwin</string>
+				<key>placeholder</key>
+				<string></string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string></string>
+			<key>label</key>
+			<string>Windows keyword</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>kw_windows</string>
 		</dict>
 		<dict>
-			<key>config</key><dict><key>default</key><string>bdir</string><key>placeholder</key><string></string><key>required</key><true/><key>trim</key><true/></dict>
-			<key>description</key><string></string><key>label</key><string>Directories / Panes keyword</string><key>type</key><string>textfield</string><key>variable</key><string>kw_panes</string>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>bdir</string>
+				<key>placeholder</key>
+				<string></string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string></string>
+			<key>label</key>
+			<string>Directories / Panes keyword</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>kw_panes</string>
 		</dict>
 	</array>
 	<key>variablesdontexport</key>
 	<array/>
 	<key>version</key>
-	<string>0.4.0</string>
+	<string>0.4.1</string>
 	<key>webaddress</key>
 	<string></string>
 </dict>
