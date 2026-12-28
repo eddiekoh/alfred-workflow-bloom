@@ -16,7 +16,7 @@ jobs:
 
       - name: Build .alfredworkflow
         run: |
-          zip -r "Bloom-${GITHUB_REF_NAME}.alfredworkflow" info.plist list.js act.sh icon.png icons
+          zip -r "Bloom-${GITHUB_REF_NAME}.alfredworkflow" info.plist list.js act.sh open-in-bloom.sh icon.png icons
 
       - name: Publish release
         uses: softprops/action-gh-release@v2

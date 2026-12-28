@@ -1,6 +1,6 @@
 # Bloom for Alfred
 
-Alfred workflow for the [Bloom](https://bloomapp.club) file manager. Version 0.5.0.
+Alfred workflow for the [Bloom](https://bloomapp.club) file manager. Version 0.6.0.
 
 | Keyword | Name | Keys |
 |---|---|---|
@@ -11,6 +11,8 @@ Alfred workflow for the [Bloom](https://bloomapp.club) file manager. Version 0.5
 | `bwin` | Windows | ↩ activate window, ⌘ copy path, ⌥ choose layout for that window |
 | `bdir` | Directories / Panes | ↩ activate pane, ⌘ copy path, ⌥ open in new window, ⌃ go to folder |
 | `bloom` | Command list | ↩ start the command |
+
+Universal Action **Open in Bloom**: select files or folders, then run Alfred's Universal Actions. Folders open in a new window; files are selected in a new window on their parent folder.
 
 `bwin` lists open Bloom windows with their root folder, pane count, and detected current layout. Press Return to activate a window; press ⌥ Return to open the layout picker for that specific window. The current layout is marked in the picker. `bdir` lists panes grouped by window; press Return to activate the chosen pane.
 

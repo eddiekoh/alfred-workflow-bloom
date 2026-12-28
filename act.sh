@@ -2,6 +2,12 @@
 export LANG=en_US.UTF-8
 arg="$1"
 
+# Bring Bloom to the front. AppleScript's `activate` can't do it here: Bloom defines its own
+# `activate` (for windows and panes), which shadows the app-level one inside `tell application "Bloom"`.
+front() {
+	/usr/bin/open -a Bloom
+}
+
 ws() {
 	/usr/bin/osascript - "$arg" <<EOF
 on run argv
@@ -20,7 +26,7 @@ activate-window|activate-pane)
 	wid="${arg%%|*}"
 	pidx=0
 	[[ "$arg" == *"|"* ]] && pidx="${arg#*|}"
-	/usr/bin/osascript - "$wid" "$pidx" >/dev/null <<'EOF' || echo "Could not activate in Bloom"
+	/usr/bin/osascript - "$wid" "$pidx" >/dev/null <<'EOF' && front || echo "Could not activate in Bloom"
 on run argv
 	set wid to (item 1 of argv) as integer
 	set pidx to (item 2 of argv) as integer
@@ -33,7 +39,6 @@ on run argv
 					set paneList to (get every pane of target)
 					activate (item pidx of paneList)
 				end if
-				activate
 				return
 			end if
 		end repeat
@@ -63,7 +68,7 @@ on run argv
 				set rootURL of targetPane to chosen
 				activate target
 				activate targetPane
-				activate
+				do shell script "/usr/bin/open -a Bloom"
 				return
 			end if
 		end repeat
@@ -77,18 +82,16 @@ copy)
 open)
 	# Folders open in a new Bloom window, files open in their default app
 	if [ -d "$arg" ]; then
-		ws 'activate
-			make new window with url n' >/dev/null || echo "Could not open folder in Bloom"
+		ws 'make new window with url n' >/dev/null && front || echo "Could not open folder in Bloom"
 	else
 		open "$arg" || echo "Could not open item"
 	fi ;;
 reveal)
-	/usr/bin/osascript - "$(dirname "$arg")" "$arg" >/dev/null <<'EOF' || echo "Could not show item in Bloom"
+	/usr/bin/osascript - "$(dirname "$arg")" "$arg" >/dev/null <<'EOF' && front || echo "Could not show item in Bloom"
 on run argv
 	set d to item 1 of argv
 	set f to item 2 of argv
 	tell application "Bloom"
-		activate
 		set cur to rootPath of front window
 		if cur is not d and cur is not (d & "/") then
 			set rootURL of front window to d
@@ -100,8 +103,7 @@ end run
 EOF
 	;;
 ws-switch)
-	ws 'activate
-		open front window workspace n' >/dev/null || echo "Could not switch workspace" ;;
+	ws 'open front window workspace n' >/dev/null && front || echo "Could not switch workspace" ;;
 terminal)
 	dir="$arg"
 	[ -d "$dir" ] || dir=$(dirname "$dir")
@@ -116,7 +118,7 @@ EOF
 layout)
 	if [[ "$arg" == *"|"* ]]; then
 		# A window picked in bwin: "<window id>|<layout>"
-		/usr/bin/osascript - "${arg%%|*}" "${arg#*|}" >/dev/null <<'EOF' || echo "Could not change layout"
+		/usr/bin/osascript - "${arg%%|*}" "${arg#*|}" >/dev/null <<'EOF' && front || echo "Could not change layout"
 on run argv
 	set wid to (item 1 of argv) as integer
 	set n to item 2 of argv
@@ -126,7 +128,6 @@ on run argv
 				set target to contents of w
 				adjust target layout n
 				activate target
-				activate
 				return
 			end if
 		end repeat
@@ -135,15 +136,12 @@ on run argv
 end run
 EOF
 	else
-		ws 'activate
-			adjust front window layout n' >/dev/null || echo "Could not change layout"
+		ws 'adjust front window layout n' >/dev/null && front || echo "Could not change layout"
 	fi ;;
 ws-window)
-	ws 'activate
-		make new window with workspace n' >/dev/null || echo "Could not open workspace" ;;
+	ws 'make new window with workspace n' >/dev/null && front || echo "Could not open workspace" ;;
 ws-tab)
-	ws 'activate
-		make new tab with workspace n' >/dev/null || echo "Could not open workspace" ;;
+	ws 'make new tab with workspace n' >/dev/null && front || echo "Could not open workspace" ;;
 ws-duplicate)
 	ws 'duplicate workspace n with name (n & " copy")' >/dev/null && echo "Duplicated $arg" || echo "Could not duplicate workspace" ;;
 ws-remove)
